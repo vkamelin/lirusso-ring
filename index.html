@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Нарвал и кольца</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <section class="hud" aria-label="Статистика игры">
+      <div class="hud-item">
+        <span>Очки</span>
+        <strong id="scoreValue">0</strong>
+      </div>
+      <div class="hud-item">
+        <span>Кольца</span>
+        <strong id="ringsValue">0</strong>
+      </div>
+      <div class="hud-item">
+        <span>Рекорд</span>
+        <strong id="bestValue">0</strong>
+      </div>
+    </section>
+
+    <section id="gameArea" class="game-area" aria-label="Игровое поле">
+      <div class="lane lane-1"></div>
+      <div class="lane lane-2"></div>
+      <div class="lane lane-3"></div>
+
+      <div id="ringsLayer" class="rings-layer"></div>
+
+      <div id="narwhal" class="narwhal lane-pos-1" aria-label="Нарвал">
+        <div id="horn" class="horn"></div>
+        <div class="narwhal-body">
+          <div class="tail"></div>
+          <div class="flipper"></div>
+          <div class="eye"></div>
+          <div class="smile"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="startScreen" class="overlay visible">
+      <div class="panel">
+        <h1>Нарвал и кольца</h1>
+        <p>
+          Перемещай нарвала между тремя дорожками и лови падающие кольца только кончиком рога.
+          Пойманные кольца остаются на роге. Три одинаковых кольца подряд исчезают
+          и освобождают место.
+        </p>
+        <p>
+          Если рог заполнится и не получится стереть три одинаковых кольца подряд — игра закончится.
+        </p>
+        <div class="controls-note">
+          <span>← / → или A / D — движение</span>
+          <span>Пробел — пауза</span>
+          <span>На телефоне — тап слева/справа</span>
+        </div>
+        <p class="best-line">Лучший счёт: <strong id="startBestValue">0</strong></p>
+        <button id="startButton" type="button">Старт</button>
+      </div>
+    </section>
+
+    <section id="pauseScreen" class="overlay">
+      <div class="panel small-panel">
+        <h2>Пауза</h2>
+        <p>Нажми пробел или кнопку ниже, чтобы продолжить.</p>
+        <button id="resumeButton" type="button">Продолжить</button>
+      </div>
+    </section>
+
+    <section id="gameOverScreen" class="overlay">
+      <div class="panel">
+        <h2>Игра окончена</h2>
+        <p id="newRecordText" class="record-text hidden">Новый рекорд!</p>
+        <div class="result-grid">
+          <div>
+            <span>Очки</span>
+            <strong id="finalScoreValue">0</strong>
+          </div>
+          <div>
+            <span>Поймано колец</span>
+            <strong id="finalRingsValue">0</strong>
+          </div>
+          <div>
+            <span>Лучший счёт</span>
+            <strong id="finalBestValue">0</strong>
+          </div>
+        </div>
+        <button id="restartButton" type="button">Играть снова</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
